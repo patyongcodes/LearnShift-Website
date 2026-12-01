@@ -1,0 +1,137 @@
+/*
+ * One phone for the whole site. The wrapper is the size container, so every
+ * cqw below is a share of the phone's own width: the bezel, the screen text
+ * and the mockups scale together, whatever the surrounding layout is.
+ * (Percentage padding would resolve against the parent's width instead.)
+ */
+.phone-wrap {
+  width: min(var(--phone-w), 100%);
+  container-type: inline-size;
+}
+.phone {
+  --bezel: #1f2227;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  padding: 3.2cqw;
+  border-radius: 13% / 6.2%;
+  background: var(--bezel);
+  box-shadow: var(--shadow-device), inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+}
+/* Night: the hardware stays black (screen content still follows the theme). */
+[data-theme='night'] .phone {
+  --bezel: #070708;
+  box-shadow: var(--shadow-device), inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
+}
+.phone__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10.5% / 4.9%;
+  background: var(--bg);
+  font-size: 4.6cqw;
+  line-height: 1.35;
+  isolation: isolate;
+}
+
+/* Dynamic island: a black pill centered at the top of the screen. */
+.phone__island {
+  position: absolute;
+  top: 0.55em;
+  left: 50%;
+  z-index: 20;
+  width: 7.4em;
+  height: 2.05em;
+  margin-left: -3.7em;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.phone__island-pill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #050506;
+}
+/* Side buttons, flat and subtle. */
+.phone__btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--bezel);
+}
+.phone__btn--power {
+  right: -2px;
+  top: 24%;
+  height: 11%;
+}
+.phone__btn--vol {
+  left: -2px;
+  top: 18%;
+  height: 8%;
+}
+
+/* Shared mock-UI pieces, all em-sized so they scale with the frame. */
+.mock-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 3.15em;
+  padding: 0.3em 1.7em 0 2em;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--text);
+}
+.mock-status__dots {
+  display: flex;
+  gap: 0.3em;
+}
+.mock-status__dots i {
+  display: block;
+  width: 0.9em;
+  height: 0.55em;
+  border-radius: 0.2em;
+  background: currentColor;
+  opacity: 0.8;
+}
+.mock-card {
+  background: var(--card);
+  border-radius: 1.4em;
+  box-shadow: 0 0 0 1px var(--hairline), 0 0.2em 0.8em -0.3em rgba(0, 0, 0, 0.1);
+  padding: 1em;
+}
+.mock-tile {
+  background: var(--paper-tile);
+  color: var(--paper-tile-text);
+  border-radius: 1.3em;
+  padding: 1em;
+}
+.mock-over {
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.mock-title {
+  font-weight: 700;
+  font-size: 1.05em;
+  line-height: 1.25;
+}
+.mock-sub {
+  font-size: 0.8em;
+  color: var(--text-2);
+}
+.mock-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.3em;
+  padding: 0 1.1em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.85em;
+}

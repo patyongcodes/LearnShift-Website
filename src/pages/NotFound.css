@@ -1,0 +1,17 @@
+.nf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 80vh;
+  padding-top: 140px;
+  padding-bottom: 64px;
+  text-align: center;
+}
+.nf__code {
+  color: var(--accent);
+}
+.nf__body {
+  max-width: 440px;
+  margin-bottom: 12px;
+}

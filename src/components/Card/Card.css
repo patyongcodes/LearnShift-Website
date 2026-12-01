@@ -1,0 +1,23 @@
+.card {
+  display: block;
+  position: relative;
+  background: var(--card);
+  color: var(--text);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--hairline);
+  padding: 24px;
+}
+.card--link {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card--link:hover {
+    box-shadow: var(--shadow-lift), 0 0 0 1px var(--hairline);
+  }
+}
+@media (min-width: 900px) {
+  .card {
+    padding: 28px;
+  }
+}

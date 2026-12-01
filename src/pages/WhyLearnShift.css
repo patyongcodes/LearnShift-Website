@@ -1,0 +1,613 @@
+/* /why-learnshift — Six-slide investor pitch deck on a quiet stage. */
+
+.deck-stage {
+  padding: clamp(84px, 7vw, 112px) clamp(14px, 3vw, 40px) clamp(64px, 6vw, 96px);
+  background: var(--inset);
+  min-height: 100vh;
+}
+.deck-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 3.6vw, 48px);
+}
+
+/* ---- 16:9 Slide Frame ---- */
+.slide {
+  width: 100%;
+  max-width: 1280px;
+  min-height: min(720px, 56.25vw);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3.2vw, 44px) clamp(22px, 3.8vw, 52px);
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px var(--hairline), var(--shadow-card);
+  overflow: hidden;
+}
+.slide--cream {
+  background: var(--bg);
+}
+.slide--white {
+  background: var(--card);
+}
+.slide--paper {
+  background: #f2ede4;
+}
+[data-theme='night'] .slide--paper {
+  background: #171b30;
+}
+.slide--dark {
+  background: #121526;
+  color: #f4f5f9;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), var(--shadow-card);
+}
+
+/* ---- Shared Deck Furniture ---- */
+.slide__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.slide__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-2);
+}
+.slide--dark .slide__brand {
+  color: rgba(244, 245, 249, 0.72);
+}
+.slide__paty {
+  display: block;
+}
+.slide__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.7vw, 36px);
+  line-height: 1.15;
+  color: inherit;
+}
+.slide__rule {
+  display: block;
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.slide--dark .slide__rule {
+  background: #f4b05e;
+}
+
+.slide__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 2.4vw, 32px) 0;
+}
+
+.slide__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-2);
+}
+.slide--dark .slide__foot {
+  border-top-color: rgba(255, 255, 255, 0.1);
+  color: rgba(244, 245, 249, 0.65);
+}
+
+/* ---- Shared Points & Captions ---- */
+.deck-points {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deck-point {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.slide--dark .deck-point {
+  color: #f4f5f9;
+}
+.deck-point__n {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--accent);
+}
+.slide--dark .deck-point__n {
+  color: #f4b05e;
+}
+.deck-caption {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-2);
+  text-align: center;
+}
+.deck-illus {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--inset);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* ---- Slide 01: Problem ---- */
+.s1-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 36px;
+  align-items: center;
+}
+.s1-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.s1-feed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 210px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.s1-feed__head {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.s1-feed__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.s1-feed__row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.s1-feed__row i {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* ---- Slide 02: Target Users (Persona Switcher) ---- */
+.s2-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 36px;
+  align-items: center;
+}
+.s2-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.s2-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--inset);
+}
+.s2-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.s2-tab.is-on {
+  color: var(--text);
+}
+.s2-tab__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.s2-tab__txt {
+  position: relative;
+  z-index: 1;
+}
+.s2-role {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+}
+.s2-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.s2-dl dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.s2-dl dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.s2-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.s2-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 460px;
+  width: 100%;
+}
+.s2-stage > div {
+  width: min(100%, 236px);
+}
+.s2-stage > div.s2-browser {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ---- Slide 03: Proposed Solution ---- */
+.s3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: center;
+}
+.s3-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.s3-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.s3-step {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.s3-step.is-on {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.s3-cap {
+  text-align: left;
+}
+.s3-right {
+  display: flex;
+  justify-content: center;
+}
+.deck-screen-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.deck-screen-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Slide 04: AI Integration (Dark Slide) ---- */
+.s4-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.s4-pipe {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.s4-pipe__svg {
+  width: 100%;
+  min-width: 640px;
+  max-width: 860px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.s4-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 32px;
+  align-items: center;
+}
+.s4-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.s4-guards {
+  padding-left: 16px;
+  border-left: 2px solid #34d399;
+}
+.s4-guards__h {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #34d399;
+}
+.s4-guards ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(244, 245, 249, 0.8);
+}
+.s4-phone {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- Slide 05: Key Features (Seamless CSS Marquee) ---- */
+.s5-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.s5-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.s5-ctrl {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+.s5-ctrl:hover {
+  border-color: var(--accent);
+}
+.s5-ctrl:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.s5-viewport {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.s5-nudge {
+  transition: transform 420ms var(--ease-out);
+  will-change: transform;
+}
+.s5-track {
+  display: flex;
+  width: max-content;
+  animation: s5-marquee 50s linear infinite;
+  will-change: transform;
+}
+.s5-marquee:hover .s5-track,
+.s5-marquee:focus-within .s5-track,
+.s5-marquee.is-paused .s5-track,
+.s5-marquee.is-offscreen .s5-track {
+  animation-play-state: paused;
+}
+@keyframes s5-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.s5-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-right: 24px;
+}
+.s5-item {
+  margin: 0;
+  width: 210px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.s5-item--wide {
+  width: 360px;
+}
+.s5-media {
+  width: 100%;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s5-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+.s5-cap strong {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s5-controls,
+  .s5-group--clone {
+    display: none;
+  }
+  .s5-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .s5-track {
+    animation: none;
+  }
+}
+
+/* ---- Slide 06: Technical Implementation ---- */
+.s6-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 36px;
+  align-items: center;
+}
+.s6-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.s6-node {
+  fill: var(--card);
+  stroke: var(--hairline-strong);
+  stroke-width: 1.5;
+}
+.s6-node__k {
+  fill: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+.s6-node__t {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.s6-node__s {
+  fill: var(--text-2);
+  font-size: 11.5px;
+}
+.s6-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.s6-dl__row {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.s6-dl__row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.s6-dl__row dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.s6-dl__row dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ---- Responsive (Mobile portrait-friendly slides) ---- */
+@media (max-width: 960px) {
+  .slide {
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .s1-layout,
+  .s2-layout,
+  .s3-layout,
+  .s4-bottom,
+  .s6-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .s1-visual {
+    flex-direction: column;
+  }
+  .s1-feed {
+    width: 100%;
+  }
+  .s2-stage {
+    min-height: 0;
+  }
+  .s5-item {
+    width: 196px;
+  }
+  .s5-item--wide {
+    width: 272px;
+  }
+  .s5-media {
+    min-height: 380px;
+  }
+  .s6-dl__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

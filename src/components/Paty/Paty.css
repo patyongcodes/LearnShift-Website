@@ -1,0 +1,57 @@
+/*
+ * Sheet frames (background-position-x, 11 frames → steps of 10%):
+ *   0% idle · 10% idle bobbed 1px · 20% blink · 30% wave A · 40% wave B
+ *   50% cheer · 60% pencil · 70–100% walk cycle (used by the Isla scene)
+ */
+.paty {
+  flex: none;
+  background-image: url('/assets/paty/paty-sheet.png');
+  background-repeat: no-repeat;
+  background-size: 1100% 100%;
+  background-position: 0% 0;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Bob every 0.6 s (a 1.2 s loop), with a blink once every 4.8 s. */
+@keyframes paty-idle {
+  0% { background-position-x: 0%; }
+  12.5% { background-position-x: 10%; }
+  25% { background-position-x: 0%; }
+  37.5% { background-position-x: 10%; }
+  50% { background-position-x: 0%; }
+  62.5% { background-position-x: 10%; }
+  75% { background-position-x: 0%; }
+  84% { background-position-x: 20%; }
+  87.5% { background-position-x: 10%; }
+  100% { background-position-x: 10%; }
+}
+@keyframes paty-wave {
+  0% { background-position-x: 30%; }
+  50% { background-position-x: 40%; }
+  100% { background-position-x: 40%; }
+}
+
+.paty--idle {
+  animation: paty-idle 4.8s steps(1, end) infinite;
+}
+.paty--wave {
+  background-position-x: 30%;
+  animation: paty-wave 0.6s steps(1, end) infinite;
+}
+.paty--cheer {
+  background-position-x: 50%;
+}
+.paty--pencil {
+  background-position-x: 60%;
+}
+.paty--paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paty--idle,
+  .paty--wave {
+    animation: none;
+  }
+}

@@ -1,0 +1,320 @@
+/* Scroll-synced sticky phone/browser explorer. */
+.exp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+.exp:not(.exp--phone-first) {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+.exp--phone-first .exp-stage-col {
+  order: -1;
+}
+
+/* Sticky visual stage column */
+.exp-stage-col {
+  position: sticky;
+  top: 108px;
+  align-self: start;
+}
+.exp-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.exp-stage__wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  min-height: 540px;
+  align-items: center;
+}
+.exp-stage__phone-box {
+  position: relative;
+  width: min(100%, 290px);
+  display: flex;
+  justify-content: center;
+}
+.exp-phone {
+  width: 100%;
+}
+.exp-screen-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.exp-screen-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Browser frame layer (How It Works step 6) */
+.exp-stage__slot--browser {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  min-height: 320px;
+}
+.exp-stage__layer--browser {
+  width: 100%;
+}
+.exp-stage__browser {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Desktop leader-line callouts */
+.exp-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.exp-callout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transform: translateY(-50%);
+}
+.exp-callout--right {
+  left: calc(100% - 8px);
+  flex-direction: row;
+}
+.exp-callout--left {
+  right: calc(100% - 8px);
+  flex-direction: row-reverse;
+}
+.exp-callout__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+  flex: none;
+}
+.exp-callout__line {
+  width: 18px;
+  height: 1px;
+  background: var(--hairline-strong);
+  flex: none;
+}
+.exp-callout__tag {
+  max-width: 144px;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--hairline-strong), var(--shadow-card);
+}
+
+/* Compact callout pills for narrow viewports */
+.exp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exp-pills li {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+.exp-pills--compact {
+  display: none;
+}
+
+.exp-caption {
+  max-width: 38ch;
+  text-align: center;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-2);
+}
+
+/* Steps column */
+.exp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 120px;
+  list-style: none;
+}
+.exp-step {
+  border-radius: var(--r-card);
+  transition: background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), opacity 280ms var(--ease-out);
+}
+.exp-step__btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: var(--r-card);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+}
+.exp-step__btn:hover {
+  background: var(--card);
+}
+.exp-step__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.exp-step.is-on .exp-step__btn {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow-card);
+}
+.exp-step__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exp-step__num,
+.exp-step__idx {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  background: var(--inset);
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-2);
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+.exp-step.is-on .exp-step__num,
+.exp-step.is-on .exp-step__idx {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.exp-step__badge {
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--inset);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-2);
+}
+.exp-step.is-on .exp-step__badge {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.exp-step__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 700;
+  color: var(--text);
+}
+.exp-step__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--text-2);
+}
+
+/* Reduced motion stacked layout */
+.exp-static {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exp-static__item {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--hairline);
+}
+.exp-static__item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.exp-static__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.exp-static__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Hide side leader lines when viewport is too narrow to avoid horizontal overflow */
+@media (max-width: 1180px) {
+  .exp-callouts {
+    display: none;
+  }
+  .exp-pills--compact {
+    display: flex;
+  }
+}
+
+/* Mobile / narrow tablet: sticky phone above the scrolling steps */
+@media (max-width: 900px) {
+  .exp {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .exp--phone-first .exp-stage-col {
+    order: 0;
+  }
+  .exp-stage-col {
+    position: sticky;
+    top: 64px;
+    z-index: 4;
+    padding: 12px 0 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .blk--band .exp-stage-col {
+    background: var(--card);
+  }
+  .exp-stage__wrap {
+    min-height: 364px;
+  }
+  .exp-phone {
+    --phone-w: 180px !important;
+  }
+  .exp-stage__slot--browser {
+    min-height: 200px;
+  }
+  .exp-steps {
+    padding-bottom: 40px;
+  }
+  .exp-step__btn {
+    padding: 18px;
+  }
+  .exp-static__item {
+    grid-template-columns: 1fr;
+  }
+}

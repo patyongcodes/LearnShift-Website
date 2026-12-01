@@ -1,0 +1,26 @@
+.section {
+  padding-block: var(--section-y);
+}
+.section__head {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+.section__head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.section__overline {
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.section__title {
+  color: var(--text);
+}
+.section__intro {
+  margin-top: 16px;
+}
+@media (max-width: 720px) {
+  .section__head {
+    margin-bottom: 28px;
+  }
+}

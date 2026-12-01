@@ -1,0 +1,225 @@
+/*
+ * LearnShift site tokens. Mirrors src/design/tokens.ts in the app.
+ * Two complete palettes, swapped by [data-theme] on <html>.
+ */
+
+:root,
+[data-theme='day'] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --inset: #f1f2ef;
+  --tile-dark: #1f2227;
+  --tile-dark-text: #ffffff;
+  --tile-dark-secondary: #b9bfc9;
+  --text: #2b2d31;
+  --text-2: #575c63;
+  --text-3: #686d75;
+  --hairline: rgba(0, 0, 0, 0.06);
+  --hairline-strong: rgba(0, 0, 0, 0.1);
+  --accent: #c2410c;
+  --accent-light: #ffa952;
+  --accent-tint: #fdece4;
+  --accent-faded: #e9a487;
+  --chart-idle: #dcdcdc;
+  --tab-idle: #70757c;
+  --on-accent: #ffffff;
+  --spark: #ffb21e;
+  --spark-deep: #ff8a00;
+  --success: #187b43;
+  --warning: #945700;
+  --danger: #c93238;
+  --indigo: #6e6af0;
+  --heat-0: #ede6e2;
+  --heat-1: #f2c3ae;
+  --heat-2: #e58a63;
+  --heat-3: #d1592a;
+  --heat-4: #b13a0c;
+  /* Warm feature tiles: paper in Day, lifted navy in Night. */
+  --paper-tile: #edebe6;
+  --paper-tile-text: #2b2d31;
+  --paper-tile-secondary: #575c63;
+
+  --role-student: #e5483b;
+  --role-learn: #2fbf5b;
+  --role-insights: #1e9bf0;
+  --role-profile: #8e5bef;
+
+  --nav-tint: rgba(246, 245, 241, 0.82);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* Isla palette (from the app's IslaScene day palette). */
+  --isla-sky: #d7f0f4;
+  --isla-sea: #8edce8;
+  --isla-sea-light: #bdf1f2;
+  --isla-foam: #ffffff;
+  --isla-grass-a: #b8e39b;
+  --isla-grass-b: #a9da8b;
+  --isla-grass-lip: #8ccb6e;
+  --isla-side: #d9b98a;
+  --isla-side-mid: #cdab7a;
+  --isla-side-deep: #c29e6c;
+  --isla-strata: #b48a57;
+  --isla-wood: #b98756;
+  --isla-wood-deep: #94683f;
+  --isla-wall: #e7c78e;
+  --isla-wall-deep: #cfa866;
+  --isla-roof: #c9a060;
+  --isla-roof-light: #ddb877;
+  --isla-roof-deep: #a98148;
+  --isla-window: #9bc6e8;
+  --isla-store: #f2eee6;
+  --isla-store-deep: #dcd3c4;
+  --isla-awning: #ffa952;
+  --isla-tree: #6db65a;
+  --isla-tree-deep: #4f9a45;
+  --isla-sun: #ffd27a;
+  --isla-cloud: #ffffff;
+  --isla-star: #f5e9c8;
+  --isla-stars: 0;
+  --isla-clouds: 0.9;
+  --isla-birds: 1;
+  --isla-fog: rgba(255, 255, 255, 0.88);
+  --isla-shadow: 0.13;
+
+  /* Doomscroll feed placeholders: flat, muted, never real content. */
+  --feed-1: #e8dcd3;
+  --feed-2: #d9e3e8;
+  --feed-3: #e5ddeb;
+  --feed-4: #dce8da;
+
+  /* Layered, never colored: contact + ambient + 1px top highlight. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 16px 32px -12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-device: 0 2px 6px rgba(0, 0, 0, 0.08), 0 28px 60px -20px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #0d1020;
+  --card: #161a2c;
+  --inset: #1e2338;
+  --tile-dark: #232845;
+  --tile-dark-text: #ece8e1;
+  --tile-dark-secondary: #8c90a6;
+  --text: #ece8e1;
+  --text-2: #b4bacf;
+  --text-3: #929bb8;
+  --hairline: rgba(236, 232, 225, 0.07);
+  --hairline-strong: rgba(236, 232, 225, 0.12);
+  --accent: #f2a65a;
+  --accent-light: #ffbe78;
+  --accent-tint: #33283a;
+  --accent-faded: #7a5d4a;
+  --chart-idle: #2a3049;
+  --tab-idle: #545a75;
+  --on-accent: #1a1410;
+  --spark: #f5c46b;
+  --spark-deep: #e0a24a;
+  --success: #5cc98a;
+  --warning: #e9b25e;
+  --danger: #f28b87;
+  --indigo: #8f8bf5;
+  --heat-0: #22273d;
+  --heat-1: #4a3f3f;
+  --heat-2: #8a6443;
+  --heat-3: #c98a4e;
+  --heat-4: #f2a65a;
+  --paper-tile: #232845;
+  --paper-tile-text: #ece8e1;
+  --paper-tile-secondary: #b4bacf;
+
+  --role-student: #f2a65a;
+  --role-learn: #5cc98a;
+  --role-insights: #7db8f0;
+  --role-profile: #b39af2;
+
+  --nav-tint: rgba(13, 16, 32, 0.8);
+  --scrim: rgba(5, 6, 14, 0.55);
+
+  /* Isla palette (from the app's IslaScene night palette). */
+  --isla-sky: #141a33;
+  --isla-sea: #1c2b4e;
+  --isla-sea-light: #2c4a72;
+  --isla-foam: #7f90b8;
+  --isla-grass-a: #3b5a46;
+  --isla-grass-b: #35523f;
+  --isla-grass-lip: #2e4a38;
+  --isla-side: #5b4a3a;
+  --isla-side-mid: #504132;
+  --isla-side-deep: #463829;
+  --isla-strata: #3a2e22;
+  --isla-wood: #6a5442;
+  --isla-wood-deep: #4e3d30;
+  --isla-wall: #7d6a4e;
+  --isla-wall-deep: #64543e;
+  --isla-roof: #6e5a3e;
+  --isla-roof-light: #7e6847;
+  --isla-roof-deep: #594931;
+  --isla-window: #f5c46b;
+  --isla-store: #4a4a5e;
+  --isla-store-deep: #3b3b4d;
+  --isla-awning: #c98a4e;
+  --isla-tree: #3e6b4a;
+  --isla-tree-deep: #2f5539;
+  --isla-sun: #ece8e1;
+  --isla-cloud: #ffffff;
+  --isla-star: #f5e9c8;
+  --isla-stars: 1;
+  --isla-clouds: 0;
+  --isla-birds: 0;
+  --isla-fog: rgba(127, 144, 184, 0.6);
+  --isla-shadow: 0.3;
+
+  --feed-1: #2a2f4a;
+  --feed-2: #263247;
+  --feed-3: #2f2a45;
+  --feed-4: #26372f;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 32px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-device: 0 2px 6px rgba(0, 0, 0, 0.4), 0 28px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+:root {
+  --r-card: 28px;
+  --r-inset: 20px;
+  --r-tile: 24px;
+  --r-sheet: 32px;
+  --r-sm: 12px;
+  --r-pill: 999px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  --section-y: 96px;
+  --max-w: 1200px;
+  --gutter: 24px;
+  --touch: 44px;
+
+  --font-display: 'Bungee', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-ms: 220ms;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-y: 64px;
+    --gutter: 20px;
+  }
+}

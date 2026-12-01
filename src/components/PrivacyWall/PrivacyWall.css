@@ -1,0 +1,189 @@
+.wall {
+  --side: minmax(56px, 1fr);
+  --mid: minmax(0, 1.5fr);
+  padding: 24px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--hairline);
+}
+.wall__heads,
+.wall__row {
+  display: grid;
+  grid-template-columns: var(--side) var(--mid) var(--side);
+  align-items: center;
+}
+.wall__heads {
+  margin-bottom: 12px;
+}
+.wall__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.wall__role--right {
+  justify-self: end;
+}
+.wall__role-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  flex: none;
+}
+[data-theme='night'] .wall__role-icon {
+  color: #14172a;
+}
+.wall__center-head {
+  text-align: center;
+}
+
+.wall__body {
+  position: relative;
+}
+/* Rails run down the outer edges; each row branches off them. */
+.wall__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+  transform-origin: top;
+}
+.wall__rail--left {
+  left: 15px;
+}
+.wall__rail--right {
+  right: 15px;
+}
+.wall__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall__row {
+  min-height: 56px;
+}
+.wall__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-block: 6px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--inset);
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.wall__branch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding-left: 16px;
+}
+.wall__branch--right {
+  transform: scaleX(-1);
+  padding-left: 16px;
+}
+.wall__svg {
+  width: 100%;
+  height: 20px;
+  overflow: visible;
+}
+.wall__line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.is-ok .wall__line {
+  stroke: var(--success);
+}
+.is-no .wall__line {
+  stroke: var(--text-3);
+  stroke-dasharray: 0;
+  opacity: 0.55;
+}
+
+.wall__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex: none;
+}
+.wall__branch .wall__mark {
+  position: absolute;
+  top: 50%;
+  margin-top: -11px;
+}
+.is-ok .wall__mark {
+  right: -4px;
+}
+/* The blocked line stops at 52% of the line box: a wall with a lock. */
+.is-no .wall__mark {
+  left: calc(16px + (100% - 16px) * 0.52 - 4px);
+}
+.wall__branch--right .wall__mark {
+  transform: scaleX(-1);
+}
+.wall__mark--ok {
+  background: var(--success);
+  color: #fff;
+}
+.wall__mark--no {
+  background: var(--inset);
+  color: var(--text-2);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--hairline-strong);
+}
+[data-theme='night'] .wall__mark--ok {
+  color: #0d1020;
+}
+
+.wall__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.wall__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .wall {
+    --side: 52px;
+    padding: 16px 12px;
+  }
+  .wall__role {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .wall__role--right {
+    flex-direction: column-reverse;
+  }
+  .wall__item {
+    font-size: 13px;
+    padding: 8px 8px;
+  }
+  .wall__heads .wall__center-head {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,205 @@
+/* Island palette lives in tokens.css (--isla-*), swapped per theme. */
+.isla {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.i-sea { fill: var(--isla-sea); }
+.i-sky { fill: var(--isla-sky); }
+.i-horizon { fill: var(--isla-sea-light); }
+.i-wave { fill: none; stroke: var(--isla-foam); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.i-star { fill: var(--isla-star); }
+.i-stars { opacity: var(--isla-stars); }
+.i-clouds { opacity: var(--isla-clouds); }
+.i-cloud { fill: var(--isla-cloud); }
+.i-sun { fill: var(--isla-sun); }
+.i-moon-cut { fill: var(--isla-sky); opacity: var(--isla-stars); }
+
+.i-foam { fill: var(--isla-foam); opacity: 0.75; }
+.i-side { fill: var(--isla-side); }
+.i-side-mid { fill: var(--isla-side-mid); }
+.i-side-deep { fill: var(--isla-side-deep); }
+.i-strata { fill: none; stroke: var(--isla-strata); stroke-width: 1.5; opacity: 0.6; }
+.i-grass-a { fill: var(--isla-grass-a); }
+.i-grass-b { fill: var(--isla-grass-b); }
+.i-lip { fill: none; stroke: var(--isla-grass-lip); stroke-width: 2; }
+.i-shadow { fill: #2b1b14; opacity: var(--isla-shadow); }
+
+.i-stilt { stroke: var(--isla-wood-deep); stroke-width: 3; }
+.i-wall { fill: var(--isla-wall); }
+.i-wall-deep { fill: var(--isla-wall-deep); }
+.i-wall-top { fill: var(--isla-wall); }
+.i-door { fill: var(--isla-wood-deep); }
+.i-window { fill: var(--isla-window); }
+.i-roof { fill: var(--isla-roof); }
+.i-roof-top { fill: var(--isla-roof-light); }
+.i-roof-deep { fill: var(--isla-roof-deep); }
+
+.i-trunk { fill: var(--isla-wood); }
+.i-tree { fill: var(--isla-tree); }
+.i-tree-deep { fill: var(--isla-tree-deep); }
+.i-mango { fill: var(--spark); }
+
+.i-store { fill: var(--isla-store); }
+.i-store-deep { fill: var(--isla-store-deep); }
+.i-store-top { fill: var(--isla-store); }
+.i-awning { fill: var(--isla-awning); }
+.i-awning-stripe { stroke: #ffffff; stroke-width: 3; opacity: 0.85; }
+.i-roof-flat { fill: var(--isla-roof); }
+.i-roof-flat-top { fill: var(--isla-roof-light); }
+.i-roof-flat-deep { fill: var(--isla-roof-deep); }
+
+.i-palm-trunk { fill: none; stroke: var(--isla-wood); stroke-width: 4; stroke-linecap: round; }
+.i-palm-leaf { fill: none; stroke: var(--isla-tree); stroke-width: 5; stroke-linecap: round; }
+
+.i-hull { fill: var(--isla-wood); }
+.i-outrigger { stroke: var(--isla-wood-deep); stroke-width: 2; stroke-linecap: round; }
+.i-pole { stroke: var(--isla-wood-deep); stroke-width: 2.5; }
+
+.i-bridge-rope { fill: none; stroke: var(--isla-wood-deep); stroke-width: 7; stroke-linecap: round; }
+.i-bridge-planks { fill: none; stroke: var(--isla-wood); stroke-width: 11; stroke-dasharray: 3 4; }
+/* Anod: the drifting friend's bridge stretches thin and pales. Reversible. */
+.i-bridge--drift .i-bridge-planks { stroke-dasharray: 2 7; }
+.i-bridge--drift { opacity: 0.6; }
+.i-bridge { transition: opacity 900ms var(--ease-out); }
+
+.i-tag-bg { fill: var(--card); stroke: var(--hairline-strong); }
+.i-tag-text { fill: var(--text); font: 700 13px var(--font-ui); }
+
+/* Stars, clouds and the moon cut-out fade with the theme switch too. */
+.i-stars,
+.i-clouds,
+.i-moon-cut {
+  transition: opacity 220ms var(--ease-out);
+}
+html.theme-switching .i-stars,
+html.theme-switching .i-clouds,
+html.theme-switching .i-moon-cut {
+  transition-property: opacity, fill !important;
+}
+
+.i-fog { pointer-events: none; }
+.i-fog-puff { fill: var(--isla-fog); }
+
+/* ================= Ambient life =================
+ * Transform and opacity only. Paused offscreen (.isla--paused) and frozen
+ * under prefers-reduced-motion. SVG transforms here are in viewBox units.
+ */
+
+/* Paty: standing frame by default; a 4-frame walk cycle (sheet frames 7–10)
+   on steps() only while useIslaLife has her walking. Her position and the
+   turn at each end (scaleX -1 on .i-face) are driven from JS. */
+.i-walk {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  transform: translateX(-350px);
+}
+.i-patrol.is-walking .i-walk {
+  animation: i-walk-cycle 0.64s steps(1, end) infinite;
+}
+@keyframes i-walk-cycle {
+  0% { transform: translateX(-350px); }
+  25% { transform: translateX(-400px); }
+  50% { transform: translateX(-450px); }
+  75% { transform: translateX(-500px); }
+  100% { transform: translateX(-500px); }
+}
+.i-patrol {
+  transform: translate(var(--ax), var(--ay));
+}
+
+/* Clouds drift slowly across and loop. */
+.i-drift {
+  animation-name: i-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* Far layer: smaller, fainter, slower (set per cloud). */
+.i-drift--far .i-cloud {
+  opacity: 0.6;
+}
+@keyframes i-drift {
+  from { transform: translateX(var(--from)); }
+  to { transform: translateX(var(--to)); }
+}
+
+/* Waves ripple in place. */
+.i-wave {
+  animation: i-ripple 3.6s ease-in-out infinite alternate;
+}
+@keyframes i-ripple {
+  from { transform: translateX(-3px); opacity: 0.25; }
+  to { transform: translateX(4px); opacity: 0.7; }
+}
+
+/* Shore foam rings breathe outward and fade. */
+.i-shore {
+  fill: none;
+  stroke: var(--isla-foam);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: i-shore 5s ease-out infinite;
+}
+.i-shore--late {
+  animation-delay: -2.5s;
+}
+@keyframes i-shore {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.09); opacity: 0; }
+}
+
+/* The banca rocks a little. */
+.i-bob {
+  animation: i-bob 4s ease-in-out infinite alternate;
+}
+@keyframes i-bob {
+  from { transform: translateY(-1px); }
+  to { transform: translateY(1.5px); }
+}
+
+/* Birds: flown by useIslaLife (Web Animations), flapping as they go. */
+.i-birds {
+  opacity: var(--isla-birds);
+  transition: opacity 220ms var(--ease-out);
+}
+.i-bird {
+  opacity: 0;
+}
+.i-wing {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: i-flap 0.36s ease-in-out infinite alternate;
+}
+.i-wing--r {
+  transform-origin: 0% 100%;
+}
+@keyframes i-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.5); }
+}
+
+/* Offscreen: everything holds still. */
+.isla--paused *,
+.isla--paused {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: freeze in a calm pose (Paty standing, clouds in place, no birds). */
+@media (prefers-reduced-motion: reduce) {
+  .isla * {
+    animation: none !important;
+  }
+  .i-bird,
+  .i-shore {
+    opacity: 0;
+  }
+}

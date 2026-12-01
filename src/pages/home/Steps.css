@@ -1,0 +1,100 @@
+/* ================= How a break works: zigzag sequence ================= */
+.zz {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: 56px;
+  column-gap: 96px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.zz__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.zz__line {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+[data-theme='night'] .zz__line {
+  stroke: rgba(236, 232, 225, 0.22);
+}
+
+/* One step: a large numeral beside a title and short copy. Left steps hug
+   the center line from the left, right steps from the right. */
+.zz__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  width: 100%;
+  max-width: 440px;
+}
+.zz__step--left {
+  grid-column: 1;
+  justify-self: end;
+}
+.zz__step--right {
+  grid-column: 2;
+  justify-self: start;
+}
+.zz__num {
+  min-width: 2ch;
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.zz__text {
+  padding-top: 4px;
+}
+.zz__title {
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.zz__copy {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--text-2);
+}
+
+/* Narrow: one left-aligned column; the line runs down the left edge. */
+@media (max-width: 900px) {
+  .zz {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+  .zz__step--left,
+  .zz__step--right {
+    grid-column: 1;
+    justify-self: start;
+    max-width: none;
+  }
+  .zz__num {
+    font-size: 40px;
+  }
+}
+
+/* On desktop the zigzag is symmetric, so its heading is centered over it.
+   On narrow screens everything is left-aligned. */
+@media (min-width: 901px) {
+  .how .section__head {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .zz {
+    row-gap: 32px;
+  }
+}

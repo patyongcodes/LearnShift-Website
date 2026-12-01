@@ -1,0 +1,45 @@
+.browser {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-inset);
+  background: var(--card);
+  box-shadow: var(--shadow-device), 0 0 0 1px var(--hairline);
+}
+.browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  background: var(--inset);
+  border-bottom: 1px solid var(--hairline);
+}
+.browser__dots {
+  display: flex;
+  gap: 6px;
+}
+.browser__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+}
+.browser__url {
+  flex: 1;
+  max-width: 320px;
+  margin-inline: auto;
+  padding: 3px 12px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-2);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser__img {
+  width: 100%;
+  height: auto;
+}
